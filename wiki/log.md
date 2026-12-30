@@ -15,3 +15,7 @@ Append-only. Newest entries go at the bottom. Format: `## [YYYY-MM-DD] <operatio
 ## [2026-12-30] ingest | UI structure for issue #1
 
 - Documented the [theme, view modules and UI configuration](../README.md#how-to-change-the-ui) and included the new modules in the offline build.
+
+## [2026-12-30] ingest | Going live on GitHub Pages
+
+- Kaelen approved making the repo public, publishing with GitHub Pages, and sharing Wishlist Data as anyone with the link, viewer. Added the Pages deploy workflow on push to main and manual dispatch.

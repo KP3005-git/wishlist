@@ -1,6 +1,6 @@
 # Wishlist
 
-Wishlist is a private, phone-first PWA for comparing store prices, checking deals and coupons, and marking purchases on a device. Open a group to compare alternatives, then tap a product for its store history. The circle beside a product toggles its bought status.
+Wishlist is a phone-first PWA for comparing store prices, checking deals and coupons, and marking purchases on a device. Open a group to compare alternatives, then tap a product for its store history. The circle beside a product toggles its bought status.
 
 ## Local setup
 
@@ -34,7 +34,7 @@ Run `npm run build` after edits. Add new view files to the shell in [scripts/bui
 
 ## Data flow
 
-Penny maintains the private **Wishlist Data** Google Sheet. The app reads its ID and tab IDs from the single `sheet` object in [data/wishlist.json](data/wishlist.json). The loader immediately shows the last complete snapshot saved on the device, falling back to the bundled rows. It then requests all four CSV exports in parallel with a shared timeout and credentials omitted. A complete, validated response replaces the local snapshot. A private-sheet login page, network error or invalid tab keeps the saved view visible. The current private sharing settings make the bundle the expected first view. The app only reads the sheet.
+Penny maintains the **Wishlist Data** Google Sheet, shared as view-only for anyone with the link. The app reads its ID and tab IDs from the single `SHEET` constant in [src/sheet.js](src/sheet.js). The loader immediately shows the last complete snapshot saved on the device, falling back to the bundled rows. It then requests all four CSV exports in parallel with a shared timeout and credentials omitted. A complete, validated response replaces the local snapshot. A sheet login page, network error or invalid tab keeps the saved view visible. The bundle remains the first view when the sheet is unreachable. The app only reads the sheet.
 
 The build checks the bundle, scans offline files for common credential patterns and versions the service worker by content. It precaches the shell, snapshot, icons and bundled photos for offline launches. HTTPS photos from live rows require network access. The bought control stores a per-item override in `wishlist:bought` on this device.
 
@@ -55,4 +55,4 @@ Use these exact row-one headers. The CSV parser supports quoted text, embedded c
 
 ## Project context
 
-See the [data sources](wiki/data-sources.md), [wiki](wiki/index.md) and [agent rules](AGENTS.md). The repo is private. Publishing, deployment and sharing changes require Kaelen’s explicit direction.
+See the [data sources](wiki/data-sources.md), [wiki](wiki/index.md) and [agent rules](AGENTS.md). The repo is public and published at https://kp3005-git.github.io/wishlist/. Pushes to main deploy through [.github/workflows/deploy-pages.yml](.github/workflows/deploy-pages.yml). Changing publishing or sharing settings requires Kaelen’s explicit direction.
