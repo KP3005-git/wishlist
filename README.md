@@ -2,6 +2,8 @@
 
 Wishlist is a phone-first PWA for comparing store prices, checking deals and coupons, and marking purchases on a device. Open a group to compare alternatives, then tap a product for its store history. Tap Bought beside a product to toggle its status. Hide bought filters the list on this device.
 
+Tap **Remove ×** on a card or detail page to hide an item on this device. A group’s button removes all its candidates. Expand the group to remove just one. Tap **Undo** within six seconds or open **Removed (n) →** at the bottom of the wishlist to restore individual items. Removed IDs live in localStorage under `wishlist:removed`.
+
 ## Local setup
 
 Use Node.js 22 or newer. The app and its build have no npm dependencies.
@@ -22,7 +24,7 @@ python3 -m playwright install chromium
 python3 scripts/phone-check.py
 ```
 
-Pass `--chrome /usr/bin/google-chrome` to use local Chrome. For a different port, set `PORT` on the server and pass the same number with `--port`. The check blocks Google Sheets requests, uses the bundle, writes eight [390px screenshots](docs/screenshots/), and verifies day and night colors, product photos, layout and offline reloads at 390px and 320px.
+Pass `--chrome /usr/bin/google-chrome` to use local Chrome. For a different port, set `PORT` on the server and pass the same number with `--port`. The check blocks Google Sheets requests, uses the bundle, writes eleven [390px screenshots](docs/screenshots/), and verifies day and night colors, product photos, layout, removal, undo, restore and offline reloads at 390px and 320px.
 
 ## How to change the UI
 

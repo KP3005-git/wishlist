@@ -89,10 +89,48 @@ export function boughtState(storage) {
   };
 }
 
-export function catalog(data, bought, now = new Date()) {
-  const deals = data.deals.filter(row => active(row.ends, now));
-  const coupons = data.coupons.filter(row => active(row.expires, now));
-  const items = data.items.map(item => {
+export function removedState(storage) {
+  const key = 'wishlist:removed';
+  let ids = new Set();
+  let last = [];
+  try {
+    const saved = JSON.parse(storage.getItem(key));
+    if (Array.isArray(saved)) ids = new Set(saved.filter(id => typeof id === 'string'));
+  } catch {
+    // Start with the full wishlist if local preferences are unavailable.
+  }
+  function save() {
+    try {
+      storage.setItem(key, JSON.stringify([...ids]));
+    } catch {
+      // Keep changes in memory when storage is disabled.
+    }
+  }
+  return {
+    has: id => ids.has(id),
+    remove(itemIds) {
+      last = itemIds.filter(id => !ids.has(id));
+      for (const id of last) ids.add(id);
+      save();
+    },
+    undo() {
+      for (const id of last) ids.delete(id);
+      last = [];
+      save();
+    },
+    restore(id) {
+      ids.delete(id);
+      save();
+    },
+  };
+}
+
+export function catalog(data, bought, now = new Date(), removed = new Set()) {
+  const visible = row => !removed.has(row.item_id);
+  const deals = data.deals.filter(row => visible(row) && active(row.ends, now));
+  const coupons = data.coupons.filter(row => visible(row) && active(row.expires, now));
+  const hidden = data.items.filter(item => removed.has(item.id));
+  const items = data.items.filter(item => !removed.has(item.id)).map(item => {
     const stores = storesFor(data.offers.filter(row => row.item_id === item.id));
     const sells = coupon => stores.some(row =>
       row.store === coupon.store || row.store.startsWith(coupon.store + ' ('));
@@ -105,7 +143,7 @@ export function catalog(data, bought, now = new Date()) {
   const newest = [...data.offers, ...data.deals].map(row => row.checked_at)
     .filter(value => Number.isFinite(Date.parse(value)))
     .sort((a, b) => Date.parse(b) - Date.parse(a))[0];
-  return { items, deals, coupons, newest };
+  return { items, deals, coupons, newest, hidden };
 }
 
 export function cards(items, hideBought) {
