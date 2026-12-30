@@ -1,0 +1,47 @@
+import { ui } from '../ui-config.js';
+import { cards } from '../model.js';
+import { count, escape, icon, itemURL, money, picture, toggle } from './shared.js';
+
+function summary(row, grouped = false) {
+  const { best, deals, coupons } = row;
+  const label = (row.stores ?? row.options.flatMap(item => item.stores)).some(store => store.price != null) ? ui.stock.out : ui.unverified;
+  const unknownStore = row.stores?.length === 1 ? row.stores[0].store : null;
+  return `<span class="price">${best ? `${grouped ? `<small>${ui.from}</small> ` : ''}${money(best.price)}` : label}</span>
+    ${best || unknownStore ? `<span class="seller">${escape(best?.store ?? unknownStore)}</span>` : ''}
+    ${best?.dropped ? `<span class="badge">${ui.dropped}</span>` : ''}
+    ${deals.length ? `<span class="badge">${ui.deal}</span>` : ''}
+    ${coupons.length ? `<span class="badge">${count(coupons.length, ui.coupon)}</span>` : ''}`;
+}
+
+function single(item) {
+  return `<div class="row ${item.bought ? 'bought' : ''}">
+    <a href="${itemURL(item)}">${picture(item)}
+      <span class="info"><strong>${escape(item.name)}</strong>${summary(item)}</span>
+    </a>${toggle(item)}</div>`;
+}
+
+function card(row, open) {
+  if (!row.group) return `<article class="glass">${single(row.options[0])}</article>`;
+  const name = row.group.replace(/[-_]/g, ' ').replace(/^./, c => c.toUpperCase());
+  const cover = row.options.find(item => item.best === row.best) ?? row.options[0];
+  return `<article class="glass group">
+    <button class="expand" data-group="${escape(row.group)}" aria-expanded="${open}">
+      ${picture(cover)}
+      <span class="info">
+        <span class="options">${icon('layers')}${count(row.options.length, ui.option)}</span>
+        <strong>${escape(name)}</strong>${summary(row, true)}
+      </span>
+      ${icon('down')}
+    </button>
+    ${open ? `<div class="children">${row.options.map(single).join('')}</div>` : ''}
+  </article>`;
+}
+
+export function home(items, hide, expanded) {
+  const visible = cards(items, hide);
+  const total = visible.reduce((sum, row) => sum + row.options.length, 0);
+  return `<div class="toolbar"><h1>${count(total, ui.item)}</h1>
+    <label>${ui.hideBought}<input role="switch" type="checkbox" ${hide ? 'checked' : ''}></label></div>
+    <div class="list">${visible.map(row => card(row, expanded.has(row.group))).join('') ||
+      `<p>${ui.allBought}</p>`}</div>`;
+}

@@ -1,0 +1,412 @@
+/* Theme — edit these values to restyle the app. */
+:root {
+  --blue: #204fd4;
+  --muted: #4c5c74;
+  --line: #7185a331;
+  --page-gradient: radial-gradient(ellipse at 84% 5%, #fff 0%, transparent 40%),
+    radial-gradient(ellipse 115% 68% at 113% 75%, #e6effb00 55%, #ffffffc7 56%, #f6faff50 59%, transparent 68%),
+    radial-gradient(ellipse 104% 95% at -15% -18%, transparent 65%, #fff9 66%, transparent 73%),
+    radial-gradient(ellipse at 95% 55%, #cedbf3, transparent 57%),
+    linear-gradient(135deg, #dbe5f7, #f2f6fb 39%, #dbe3f1 73%, #f9faff);
+  --glass-gradient: linear-gradient(125deg, #ffffffce, #ffffff78);
+  --tab-gradient: linear-gradient(#4274fb, #1b50df);
+  --empty-gradient: linear-gradient(145deg,white,#d3e2ff);
+  --shadow-glass: 0 8px 22px #354d7810, 0 2px 4px #354d7809,
+    inset 0 1px 1px white, inset 0 -1px 2px #738db71c;
+  --shadow-brand: 0 4px 10px #314b7826, 0 0 0 1px white;
+  --shadow-tab: inset 0 1px 1px #ffffff69, 0 3px 7px #123ba633;
+  --shadow-switch: inset 0 1px 3px #25354a33;
+  --shadow-thumb: 0 1px 4px #25354a44;
+  --shadow-empty: inset 0 2px white, 0 10px 22px #4063b01a;
+  --shadow-card-hover: 0 10px 26px #354d7826, inset 0 1px white;
+
+  /* Surfaces and controls */
+  --ink: #141e32;
+  --page: #eef2fa;
+  --white: white;
+  --clear: transparent;
+  --focus: #1648ca;
+  --glass-edge: #ffffffdb;
+  --glass-bottom: #ffffff88;
+  --tab-text: #43516a;
+  --tab-icon: #ffffff30;
+  --label: #394861;
+  --switch: #77859d;
+  --photo-edge: #e2ebf6;
+  --expand-bg: #e7eefa;
+  --expand-text: #304569;
+  --buy-edge: #7484a0;
+  --badge-bg: #d5f5eb;
+  --badge-text: #006349;
+  --card-hover: #ffffff3b;
+  --tab-hover: #ffffffab;
+  --glass-opaque: #fafcff;
+  --glass-filter: blur(18px) saturate(155%);
+  --focus-ring: 3px solid var(--focus);
+  --photo-outline: 1px solid var(--photo-edge);
+  --buy-border: 2px solid var(--buy-edge);
+  --outline-inset: -1px;
+
+  /* Corners */
+  --radius-glass: 24px;
+  --radius-brand: 25%;
+  --radius-nav: 40px;
+  --radius-tab: 28px;
+  --radius-switch: 15px;
+  --radius-circle: 50%;
+  --radius-row: 23px;
+  --radius-photo: 17px;
+  --radius-badge: 9px;
+  --radius-code: 10px;
+  --radius-empty: 26px;
+  --radius-status: 16px;
+  --radius-square: 0px;
+  --radius-phone-photo: 15px;
+
+  /* Spacing */
+  --expand-center: calc(50% - 15px);
+  --status-center: 50%;
+  --page-gutter: 4%;
+  --space-0: 0px;
+  --space-1: 1px;
+  --space-2: 2px;
+  --space-3: 3px;
+  --space-4: 4px;
+  --space-5: 5px;
+  --space-6: 6px;
+  --space-7: 7px;
+  --space-8: 8px;
+  --space-9: 9px;
+  --space-10: 10px;
+  --space-12: 12px;
+  --space-13: 13px;
+  --space-14: 14px;
+  --space-15: 15px;
+  --space-16: 16px;
+  --space-18: 18px;
+  --space-19: 19px;
+  --space-20: 20px;
+  --space-21: 21px;
+  --space-23: 23px;
+  --space-24: 24px;
+  --space-26: 26px;
+  --space-29: 29px;
+  --space-30: 30px;
+  --space-32: 32px;
+  --space-40: 40px;
+  --space-44: 44px;
+  --space-76: 76px;
+
+  /* Typography */
+  --tracking-title: -.035em;
+  --tracking-section: -.03em;
+  --tracking-brand: -.055em;
+  --tracking-item: -.025em;
+}
+
+html {
+  font: 16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  color: var(--ink);
+  background: var(--page);
+  overflow-wrap: anywhere;
+  position: relative;
+  min-height: 100%;
+}
+* { box-sizing: border-box }
+body {
+  margin: auto;
+  max-width: 1024px;
+  padding: max(var(--space-32), env(safe-area-inset-top)) var(--page-gutter) max(var(--space-40), env(safe-area-inset-bottom));
+}
+body::before {
+  content: "";
+  position: absolute;
+  inset: var(--space-0);
+  z-index: -1;
+  background: var(--page-gradient);
+}
+a { text-decoration: none; color: var(--blue) }
+button, input { margin: var(--space-0); padding: var(--space-0); background: none; border: 0; color: inherit; font: inherit }
+button, a, label, input { cursor: pointer; touch-action: manipulation }
+button, a { min-height: 44px }
+:focus-visible { outline: var(--focus-ring); outline-offset: var(--space-2) }
+h1,h2,h3,p,dl,dd { margin: var(--space-0) }
+h1 { font-size: 24px; letter-spacing: var(--tracking-title); line-height: 1.2 }
+h2 { margin: var(--space-26) var(--space-2) var(--space-14); font-size: 21px; letter-spacing: var(--tracking-section) }
+h3 { font-size: 17px }
+p { color: var(--muted); margin: var(--space-8) var(--space-0) }
+.icon {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+.glass {
+  background: var(--glass-gradient);
+  backdrop-filter: var(--glass-filter);
+  -webkit-backdrop-filter: var(--glass-filter);
+  border: var(--space-1) solid var(--glass-edge);
+  border-bottom-color: var(--glass-bottom);
+  box-shadow: var(--shadow-glass);
+  border-radius: var(--radius-glass);
+}
+header, .brand, nav, nav a, .toolbar, label, .row, .row a, .expand,
+.options, .line, .visit, .back, footer, .promo button { display: flex; align-items: center }
+header, .toolbar, .line { justify-content: space-between; gap: var(--space-8) }
+.brand {
+  color: inherit;
+  gap: var(--space-13);
+  font-size: 34px;
+  font-weight: 750;
+  letter-spacing: var(--tracking-brand);
+}
+.brand img { border-radius: var(--radius-brand); box-shadow: var(--shadow-brand) }
+nav.glass { padding: var(--space-5); gap: var(--space-2); border-radius: var(--radius-nav) }
+nav a {
+  flex: 1 0 auto;
+  white-space: nowrap;
+  justify-content: center;
+  border-radius: var(--radius-tab);
+  gap: var(--space-7);
+  color: var(--tab-text);
+  padding: var(--space-0) var(--space-19);
+  font-size: 15px;
+  font-weight: 600;
+}
+nav [aria-current] {
+  color: var(--white);
+  background: var(--tab-gradient);
+  box-shadow: var(--shadow-tab);
+}
+nav [aria-current] .icon { fill: var(--tab-icon) }
+.toolbar { margin: var(--space-29) var(--space-3) var(--space-12) }
+.toolbar h1 { font-size: 20px }
+label { min-height: 44px; gap: var(--space-10); font-weight: 500; font-size: 14px; color: var(--label) }
+input {
+  appearance: none;
+  width: 40px;
+  height: 24px;
+  border-radius: var(--radius-switch);
+  background: var(--switch);
+  box-shadow: var(--shadow-switch);
+}
+input::before {
+  display: block;
+  content: "";
+  margin: var(--space-3);
+  width: 18px;
+  height: 18px;
+  border-radius: var(--radius-circle);
+  background: var(--white);
+  box-shadow: var(--shadow-thumb);
+  transition: transform .17s ease;
+}
+input:checked { background: var(--blue) }
+input:checked::before { transform: translateX(var(--space-16)) }
+.list { display: grid; gap: var(--space-18); grid-template-columns: repeat(3,minmax(0,1fr)); align-items: start }
+.row, .expand { position: relative; width: 100%; text-align: left; border-radius: var(--radius-row) }
+.row a, .expand {
+  flex: 1;
+  color: inherit;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-14);
+  padding: var(--space-18) var(--space-21) var(--space-24);
+  min-width: 0;
+}
+.photo {
+  display: grid;
+  place-items: center;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  height: 194px;
+  border-radius: var(--radius-photo);
+  background: var(--white);
+  overflow: hidden;
+  outline: var(--photo-outline);
+  outline-offset: var(--outline-inset);
+}
+.product {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  object-fit: contain;
+}
+.product[src$="flexispot.jpg"] { filter: brightness(1.055) }
+.product[src$="mouse.png"] { object-fit: cover; width: 74% }
+.info { display: block; min-width: 0 }
+.info strong { display: block; font-size: 20px; letter-spacing: var(--tracking-item); line-height: 1.23; margin-bottom: var(--space-9) }
+.options { color: var(--blue); gap: var(--space-5); font-size: 13px; font-weight: 600; margin-bottom: var(--space-6) }
+.options .icon, .visit .icon, footer .icon { width: 16px; height: 16px }
+.price { color: var(--blue); font-weight: 700; font-size: 21px; line-height: 1.25; letter-spacing: var(--tracking-title) }
+.price small { font-size: 14px; font-weight: 500; letter-spacing: var(--space-0) }
+.seller { display: block; color: var(--muted); font-size: 14px; margin-top: var(--space-2) }
+.expand > .icon, .buy {
+  position: absolute;
+  top: var(--space-9);
+  right: var(--space-9);
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+}
+.expand > .icon {
+  width: 32px;
+  height: 32px;
+  padding: var(--space-6);
+  border-radius: var(--radius-circle);
+  background: var(--expand-bg);
+  color: var(--expand-text);
+  top: var(--space-15);
+  right: var(--space-15);
+  transition: transform .2s ease;
+}
+.expand[aria-expanded=true] > .icon { transform: rotate(180deg) }
+.buy span {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--radius-circle);
+  border: var(--buy-border);
+  color: var(--clear);
+}
+.buy[aria-pressed=true] span { background: var(--blue); color: var(--white); border-color: var(--blue) }
+.bought strong { text-decoration: line-through; color: var(--muted) }
+.children .row { border-top: var(--space-1) solid var(--line); border-radius: var(--radius-square) }
+.children .row a { padding-top: var(--space-14); padding-bottom: var(--space-14) }
+.children .photo { height: 104px }
+.badge {
+  display: inline-block;
+  font-weight: 600;
+  font-size: 12px;
+  border-radius: var(--radius-badge);
+  background: var(--badge-bg);
+  color: var(--badge-text);
+  padding: var(--space-4) var(--space-9);
+  margin: var(--space-4) var(--space-3) var(--space-0) var(--space-0);
+}
+footer {
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: var(--space-29);
+  font-size: 13px;
+  gap: var(--space-6);
+  color: var(--muted);
+}
+footer span::before { content: attr(data-separator); margin-right: var(--space-6) }
+.back, .visit, .promo button { width: fit-content; font-size: 15px; font-weight: 600; gap: var(--space-6) }
+.back { margin: var(--space-12) var(--space-0) }
+.hero, .offer, .promo, .empty { padding: var(--space-20) }
+.hero .photo { height: 180px; margin: var(--space-0) auto var(--space-14) }
+.hero .buy { position: static; flex: none }
+.line { color: var(--muted); font-size: 14px }
+.line h1, .line h3 { color: var(--ink) }
+.line + .line { margin-top: var(--space-8) }
+dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-7);
+  margin: var(--space-14) var(--space-0) var(--space-4);
+  padding-top: var(--space-14);
+  border-top: var(--space-1) solid var(--line);
+  font-size: 14px;
+}
+dt { color: var(--muted) }
+dd { text-align: right }
+dd svg { width: 100px; display: block; margin-left: auto; fill: none; stroke: var(--blue); stroke-width: 3 }
+.offer:has(.visit), .promo:has(.visit) { padding-bottom: var(--space-10) }
+.promo a, .promo button { display: flex; align-items: center }
+.promo button { color: var(--blue); margin: var(--space-7) var(--space-0); border: var(--space-1) dashed; border-radius: var(--radius-code); padding: var(--space-6) var(--space-12) }
+.empty { text-align: center; padding-block: var(--space-76); margin-top: var(--space-32) }
+.empty div {
+  display: grid;
+  place-items: center;
+  margin: auto;
+  color: var(--blue);
+  background: var(--empty-gradient);
+  width: 84px;
+  height: 84px;
+  border-radius: var(--radius-empty);
+  box-shadow: var(--shadow-empty);
+  transform: rotate(-10deg);
+}
+.empty .icon { width: 44px; height: 44px; stroke-width: 1.5 }
+.empty h2 { margin-bottom: var(--space-0) }
+[role=status]:not(:empty) {
+  position: fixed;
+  bottom: var(--space-30);
+  left: var(--status-center);
+  transform: translateX(-50%);
+  background: var(--ink);
+  color: var(--white);
+  padding: var(--space-12) var(--space-20);
+  border-radius: var(--radius-status);
+}
+
+@media (max-width: 780px) {
+  body { max-width: 570px; padding: var(--space-26) var(--space-16) }
+  header { flex-direction: column; align-items: stretch; gap: var(--space-23) }
+  .brand { padding-left: var(--space-3) }
+  nav a { flex: 1; padding: var(--space-0) var(--space-4); font-size: 14px; gap: var(--space-5) }
+  .list { grid-template-columns: minmax(0,1fr); gap: var(--space-14) }
+  .toolbar { margin: var(--space-18) var(--space-3) var(--space-9) }
+  .row a, .expand {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-14);
+    padding: var(--space-16) var(--space-0) var(--space-16) var(--space-12);
+    min-height: 148px;
+  }
+  .expand { padding-right: var(--space-44) }
+  .expand .info { flex: 1 }
+  .photo, .children .photo {
+    flex: none;
+    width: 31%;
+    height: auto;
+    aspect-ratio: 1;
+    border-radius: var(--radius-phone-photo);
+  }
+  .photo .product { object-fit: contain }
+  .photo .product[src$="mouse.png"] { object-fit: cover; width: 100% }
+  .photo .product[src$="azoth.jpg"] { transform: scale(1.08) }
+  .row a { padding-right: var(--space-0) }
+  .buy, .expand > .icon { position: static; flex: none; margin-right: var(--space-4) }
+  .expand > .icon { position: absolute; top: var(--expand-center); right: var(--space-8); width: 30px; height: 30px; margin: var(--space-0) }
+  .info strong { font-size: 18px; margin-bottom: var(--space-7) }
+  .children .row a { min-height: 120px }
+  .hero .photo { width: 100%; aspect-ratio: auto }
+  .hero .product[src$="mouse.png"] { width: 54% }
+  footer { font-size: 12px }
+}
+@media (max-width: 370px) {
+  body { padding-inline: var(--space-10) }
+  nav a { font-size: 13px }
+  nav .icon { width: 16px }
+  .row a, .expand { gap: var(--space-9); padding-left: var(--space-8) }
+  .info strong { font-size: 16px }
+  .price { font-size: 18px }
+  footer span { width: 100%; text-align: center }
+  footer span::before { content: none }
+}
+@media (hover: hover) {
+  article.glass { transition: box-shadow .2s, background-color .2s }
+  article.glass:hover { box-shadow: var(--shadow-card-hover); background-color: var(--card-hover) }
+  .buy:hover span { border-color: var(--blue) }
+  nav a:not([aria-current]):hover { background: var(--tab-hover) }
+  .visit:hover, .back:hover { text-decoration: underline }
+}
+@supports not ((backdrop-filter: blur()) or (-webkit-backdrop-filter: blur())) {
+  .glass { background: var(--glass-opaque) }
+}
+@media (prefers-reduced-transparency: reduce) {
+  body::before { display: none }
+  .glass { background: var(--glass-opaque); backdrop-filter: none; -webkit-backdrop-filter: none }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important }
+}
