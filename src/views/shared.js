@@ -36,6 +36,11 @@ export function toggle(item) {
     <span>${icon('check')}</span>${ui.bought}</button>`;
 }
 
+export function removeButton(item) {
+  const target = item.id ? `data-remove="${escape(item.id)}"` : `data-remove-group="${escape(item.group)}"`;
+  return `<button class="remove" ${target} aria-label="${ui.remove} ${escape(item.name)}">${ui.remove}</button>`;
+}
+
 export function visit(row) {
   const link = https(row.url);
   return link ? `<a class="visit" target="_blank" rel="noopener noreferrer" href="${escape(link)}">

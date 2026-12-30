@@ -24,6 +24,7 @@
   --gap: 12px;
   --space: 24px;
   --column: 580px;
+  --quiet: color-mix(in srgb, var(--ink) 68%, var(--page));
 }
 :root[data-theme="night"] {
   --ink: #fff;
@@ -67,7 +68,8 @@ nav, .updated, .toolbar, label, .line, .buy, .action, .visit, .promo button {
   gap: var(--gap);
 }
 nav, .updated, .toolbar, .line { justify-content: space-between }
-nav, .updated, label, .action, .buy, .visit, .back, h2, .seller, .badge, .price small, .promo button {
+nav, .updated, label, .action, .buy, .visit, .back, h2, .seller, .badge, .price small, .promo button,
+.remove, .removed-link, [data-restore], [role=status] button {
   text-transform: uppercase;
   letter-spacing: var(--tracking);
   font-size: var(--label);
@@ -122,11 +124,19 @@ article + article, .children .row, .offer + .offer, .promo + .promo { border-top
   justify-content: center;
   min-height: var(--target);
 }
-.row .buy { position: absolute; right: 0; bottom: var(--space) }
+.group-head { position: relative }
+.expand .action { margin-bottom: var(--target) }
+.expand .info { align-self: center }
+.row .buy, .row .remove, .group-head .remove { position: absolute; right: 0; bottom: var(--space) }
+.row .buy { bottom: calc(var(--space) + var(--target)) }
+.remove, .removed-link { color: var(--quiet) }
+.remove, [data-restore] { flex: none }
+.removed-link { display: flex; justify-content: center; border-top: var(--rule) }
+[data-restore], [role=status] button { text-decoration: underline; text-underline-offset: 4px }
 .action::after, .item-link::after { content: "→"; font-size: 1.25rem }
 .expand[aria-expanded=true] .action::after { content: "↑" }
 .arrow { position: absolute; right: 0; top: 0; font-size: 1.5rem }
-.row .info { padding-right: 100px; min-height: 78px }
+.row .info { padding-right: 100px; min-height: calc(3 * var(--target)) }
 .bought strong { text-decoration: line-through }
 
 .back { gap: 8px }
@@ -150,14 +160,19 @@ dd svg { width: 100px; max-width: 100%; display: block; margin-left: auto; fill:
 .item-link { gap: 8px; font-weight: bold }
 .empty, main > h1 { padding-block: var(--space); border-bottom: var(--rule) }
 [role=status]:not(:empty) {
-  position: fixed;
-  bottom: var(--space);
-  left: 50%;
-  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: var(--space);
+  width: max-content;
+  max-width: calc(100% - 2 * var(--gutter));
+  position: sticky;
+  bottom: max(var(--space), env(safe-area-inset-bottom));
+  margin: var(--gap) auto 0;
   background: var(--ink);
   color: var(--page);
   padding: var(--gap);
 }
+[role=status] button:focus-visible { outline-color: var(--page) }
 @media (max-width: 370px) {
   :root { --label: .75rem; --tracking: .04em; --gap: 8px }
   nav a:first-child { font-size: 1.25rem }
@@ -165,6 +180,6 @@ dd svg { width: 100px; max-width: 100%; display: block; margin-left: auto; fill:
   .updated { font-size: .6875rem }
 }
 @media (hover: hover) {
-  nav a:hover, .row a:hover strong, .back:hover { text-decoration: underline }
+  nav a:hover, .row a:hover strong, .back:hover, .remove:hover, .removed-link:hover { text-decoration: underline }
   .expand:hover .action, .visit:hover, .promo button:hover { background: var(--ink); color: var(--page) }
 }

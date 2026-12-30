@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { boughtState, catalog, cards, active, storesFor, lowest, price, photo, https } from '../src/model.js';
+import { boughtState, removedState, catalog, cards, active, storesFor, lowest, price, photo, https } from '../src/model.js';
 import { home } from '../src/views/card.js';
 import { detail } from '../src/views/detail.js';
 
@@ -76,6 +76,58 @@ test('groups use best priority and cheapest current option, hiding bought candid
   assert.equal(rows[0].best.price, 10);
   items[2].bought = true;
   assert.equal(cards(items, true)[0].best.price, 30);
+});
+
+test('removal and individual restore persist without changing bought preferences', () => {
+  const storage = new Map();
+  storage.getItem = storage.get;
+  storage.setItem = storage.set;
+  const bought = boughtState(storage);
+  bought.toggle(bundle.items[0]);
+  const removed = removedState(storage);
+  removed.remove(['other']);
+  const reloaded = removedState(storage);
+  const { items, hidden } = catalog(bundle, bought, new Date(), reloaded);
+  assert.deepEqual(hidden.map(item => item.id), ['other']);
+  assert.equal(items.length, 2);
+  assert.match(home(items, false, new Set(), hidden.length), /Removed \(1\)/);
+  reloaded.restore('other');
+  const restored = catalog(bundle, boughtState(storage), new Date(), removedState(storage));
+  assert.equal(restored.items.find(item => item.id === 'other').bought, true);
+  assert.equal(restored.hidden.length, 0);
+  assert.doesNotMatch(home(restored.items, false, new Set()), /#\/removed/);
+});
+
+test('removing candidates updates counts and lowest price, undo skips earlier removals', () => {
+  const removed = removedState();
+  const rows = () => cards(catalog(bundle, boughtState(), new Date(), removed).items, false);
+  removed.remove(['second']);
+  assert.equal(rows()[0].options.length, 1);
+  assert.equal(rows()[0].best.price, 30);
+  removed.remove(['first', 'second']);
+  assert.deepEqual(rows().map(row => row.group), ['']);
+  removed.undo();
+  assert.deepEqual(rows()[0].options.map(item => item.id), ['first']);
+  removed.restore('second');
+  assert.equal(rows()[0].best.price, 10);
+  removed.remove(['first', 'second']);
+  removed.undo();
+  assert.equal(rows()[0].options.length, 2);
+});
+
+test('removed promotions disappear from deals, coupons and group badges', () => {
+  const removed = removedState();
+  removed.remove(['second']);
+  const { items, deals, coupons } = catalog({
+    ...bundle,
+    deals: [{ item_id: 'second' }, { item_id: 'first' }],
+    coupons: [{ item_id: 'second' }, { item_id: '', store: 'Shop' }],
+  }, boughtState(), new Date(), removed);
+  assert.deepEqual(deals.map(row => row.item_id), ['first']);
+  assert.deepEqual(coupons.map(row => row.item_id), ['']);
+  const [group] = cards(items, false);
+  assert.deepEqual(group.deals, deals);
+  assert.deepEqual(group.coupons, coupons);
 });
 
 test('local bought override persists both ways over sheet changes', () => {

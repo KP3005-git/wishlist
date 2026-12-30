@@ -12,7 +12,7 @@ Persistent project context for Wishlist, maintained by agents under the rules in
 ## Wiki pages
 
 - [design.md](design.md) — photo layout, monochrome theme, local night hours and phone checks.
-- [data-sources.md](data-sources.md) — sheet tabs, saved snapshots, offline assets and local bought overrides.
+- [data-sources.md](data-sources.md) — sheet tabs, saved snapshots, offline assets and device-local purchases and removals.
 - [log.md](log.md) — append-only chronological log of wiki changes.
 
 ## Key repo docs

@@ -24,3 +24,7 @@ Append-only. Newest entries go at the bottom. Format: `## [YYYY-MM-DD] <operatio
 
 - Recorded the frosted glass exception and [photo-first design](design.md), including automatic night mode and offline Courier Prime.
 - Updated the [phone checks](../scripts/phone-check.py) and [390px screenshots](../docs/screenshots/) for day and night.
+
+## [2026-12-30] ingest | Remove wishlist items on this device
+
+- Added [local removal and restore](data-sources.md) for items, groups and candidates with six-second Undo. Extended the phone checks for persistence and removed detail URLs.

@@ -2,7 +2,7 @@ import { ui } from '../ui-config.js';
 import { stock } from '../model.js';
 import { coupons } from './coupons.js';
 import { deals } from './deals.js';
-import { date, escape, money, picture, toggle, visit } from './shared.js';
+import { date, escape, money, picture, removeButton, toggle, visit } from './shared.js';
 
 function history(rows) {
   const prices = rows.map(row => row.price).filter(n => n != null);
@@ -44,7 +44,7 @@ export function detail(item) {
   return `<a class="back" href="#/">← ${ui.name}</a>
     <article class="hero">${picture(item)}
       <div class="line"><h1>${escape(item.name)}</h1>${toggle(item)}</div>
-      <p>${escape(item.notes)}</p>
+      <div class="line"><p>${escape(item.notes)}</p>${removeButton(item)}</div>
     </article>
     ${ui.detailSections.map(key => sections[key](item)).join('')}`;
 }
