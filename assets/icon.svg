@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="tile" x2=".7" y2="1">
+      <stop stop-color="#fafcff"/><stop offset=".6" stop-color="#d4deee"/><stop offset="1" stop-color="#abbad6"/>
+    </linearGradient>
+    <linearGradient id="key" x2=".24" y2="1">
+      <stop stop-color="white"/><stop offset="1" stop-color="#e9effb"/>
+    </linearGradient>
+    <linearGradient id="tag" x2=".55" y2="1">
+      <stop stop-color="#628fff"/><stop offset="1" stop-color="#1646dd"/>
+    </linearGradient>
+    <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0" dy="12" stdDeviation="10" flood-color="#243966" flood-opacity=".32"/>
+    </filter>
+  </defs>
+  <path fill="url(#tile)" d="M0 0h512v512H0z"/>
+  <path fill="#fff" opacity=".3" d="M0 460Q126 211 512 110V0H0"/>
+  <g filter="url(#shadow)">
+    <rect x="88" y="114" width="302" height="273" rx="61" fill="#a7b5ce"/>
+    <rect x="88" y="103" width="302" height="265" rx="61" fill="#ccd6e7"/>
+    <rect x="102" y="93" width="274" height="238" rx="52" fill="url(#key)" stroke="white" stroke-width="6"/>
+    <path fill="url(#tag)" d="M239 285C223 269 144 225 163 178Q187 131 239 175Q286 131 315 178C337 223 251 277 239 285Z"/>
+  </g>
+  <g transform="rotate(36 347 327)" filter="url(#shadow)">
+    <path fill="url(#tag)" stroke="#fff" stroke-width="6" fill-rule="evenodd" d="M277 310Q277 301 284 293L333 245Q347 233 361 245L410 293Q417 301 417 310V390Q417 410 397 410H297Q277 410 277 390ZM334 282a13 13 0 1 0 26 0 13 13 0 1 0-26 0"/>
+    <path stroke="white" stroke-width="13" stroke-linecap="round" d="M320 374l54-51m-48 2v2m42 44v2"/>
+  </g>
+</svg>

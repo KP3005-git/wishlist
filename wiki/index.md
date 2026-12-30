@@ -11,9 +11,11 @@ Persistent project context for Wishlist, maintained by agents under the rules in
 
 ## Wiki pages
 
+- [data-sources.md](data-sources.md) — sheet tabs, saved snapshots, offline assets and local bought overrides.
 - [log.md](log.md) — append-only chronological log of wiki changes.
 
 ## Key repo docs
 
 - [README.md](../README.md) — project overview and setup
+- [How to change the UI](../README.md#how-to-change-the-ui) — theme, views, labels and section order.
 - [AGENTS.md](../AGENTS.md) — agent rules and wiki schema.

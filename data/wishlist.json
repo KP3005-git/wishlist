@@ -1,0 +1,259 @@
+{
+  "sheet": {
+    "id": "15UeGFaZT-ybVQGr6UvDCwxpoKBK6x80k34p0VNTmHzw",
+    "tabs": {
+      "Items": 2065757811,
+      "Offers": 1839643858,
+      "Deals": 889607605,
+      "Coupons": 1416255091
+    }
+  },
+  "generated_from": "Wishlist Data sheet, seeded from Penny's wishlist Page (prices checked Dec 30, 2026, 3:38 PM ET)",
+  "items": [
+    {
+      "id": "flexispot-c7",
+      "name": "FlexiSpot C7",
+      "group": "desk-chair",
+      "priority": 1,
+      "status": "not bought",
+      "photo_url": "assets/products/flexispot.jpg",
+      "notes": "Black mesh seat, no footrest. Adaptive lumbar support and 3D armrests. FlexiSpot estimates shipping by mid-January 2027."
+    },
+    {
+      "id": "secretlab-atlas-white",
+      "name": "Secretlab ATLAS · White",
+      "group": "desk-chair",
+      "priority": 1,
+      "status": "not bought",
+      "photo_url": "assets/products/secretlab.jpg",
+      "notes": "Pure White+ matches your keyboard and mouse. Includes a magnetic memory foam head pillow."
+    },
+    {
+      "id": "eurotech-tempur-apollo",
+      "name": "Eurotech TEMPUR Apollo",
+      "group": "desk-chair",
+      "priority": 1,
+      "status": "not bought",
+      "photo_url": "assets/products/eurotech.jpg",
+      "notes": "High-back chair with a TEMPUR cushioned seat and a mesh back."
+    },
+    {
+      "id": "asus-rog-azoth-white",
+      "name": "ASUS ROG Azoth · Moonlight White",
+      "group": "keyboard",
+      "priority": 2,
+      "status": "not bought",
+      "photo_url": "assets/products/azoth.jpg",
+      "notes": "75% wireless keyboard with NX Snow linear switches, an OLED display, and a control knob."
+    },
+    {
+      "id": "aula-nova75-gray-white",
+      "name": "Aula NOVA75 · Gray White",
+      "group": "keyboard",
+      "priority": 3,
+      "status": "not bought",
+      "photo_url": "assets/products/aula.jpg",
+      "notes": "Your favorite: 75% wireless, with a color TFT screen and knob. The saved Amazon link currently opens a different keyboard, so today's price could not be verified."
+    },
+    {
+      "id": "steelseries-aerox3-ghost",
+      "name": "SteelSeries Aerox 3 Wireless Gen 2 · Ghost",
+      "group": "",
+      "priority": 4,
+      "status": "not bought",
+      "photo_url": "assets/products/mouse.png",
+      "notes": "Lightweight 68 g wireless mouse in frosted translucent Ghost. Part 62715."
+    }
+  ],
+  "offers": [
+    {
+      "item_id": "flexispot-c7",
+      "store": "FlexiSpot",
+      "price": 299.99,
+      "in_stock": "",
+      "url": "https://www.flexispot.com/flexispot-best-ergonomic-office-chair-c7?value=c7g",
+      "shipping": "Free shipping",
+      "pickup": "",
+      "checked_at": "2026-12-30",
+      "source": "Penny wishlist page Dec 30"
+    },
+    {
+      "item_id": "secretlab-atlas-white",
+      "store": "Secretlab (Regular)",
+      "price": 649,
+      "in_stock": "",
+      "url": "https://secretlab.co/products/atlas?sku=3ATL25NN-WHT1R",
+      "shipping": "",
+      "pickup": "",
+      "checked_at": "2026-12-30",
+      "source": "Penny wishlist page Dec 30"
+    },
+    {
+      "item_id": "secretlab-atlas-white",
+      "store": "Secretlab (Large)",
+      "price": 669,
+      "in_stock": "",
+      "url": "https://secretlab.co/products/atlas?sku=3ATL25NN-WHT1L",
+      "shipping": "",
+      "pickup": "",
+      "checked_at": "2026-12-30",
+      "source": "Penny wishlist page Dec 30"
+    },
+    {
+      "item_id": "secretlab-atlas-white",
+      "store": "Best Buy (Regular)",
+      "price": 809,
+      "in_stock": "",
+      "url": "https://www.bestbuy.com/product/secretlab-atlas-premium-leatherette-ergonomic-office-chair-with-lumbar-support-adjustable-seat-depth-synchronous-tilt-regular-white/BL3WJYY5JF/sku/13236558",
+      "shipping": "",
+      "pickup": "",
+      "checked_at": "2026-12-30",
+      "source": "Penny wishlist page Dec 30"
+    },
+    {
+      "item_id": "secretlab-atlas-white",
+      "store": "Best Buy (Large)",
+      "price": 829,
+      "in_stock": "",
+      "url": "https://www.bestbuy.com/product/secretlab-atlas-premium-leatherette-ergonomic-office-chair-with-lumbar-support-adjustable-seat-depth-synchronous-tilt-large-white/BL3WJYY5J8/sku/13236592",
+      "shipping": "",
+      "pickup": "",
+      "checked_at": "2026-12-30",
+      "source": "Penny wishlist page Dec 30"
+    },
+    {
+      "item_id": "eurotech-tempur-apollo",
+      "store": "Wayfair",
+      "price": 500,
+      "in_stock": "",
+      "url": "https://www.wayfair.com/Eurotech-Seating--Apollo-Multifunction-HighBack-Swivel-Office-Chair-with-TEMPUR%C2%AE-Cushioned-Seat-and-Mesh-Back-TPMFHB9SLBLK-L10-K~EDRO1375.html",
+      "shipping": "Free delivery",
+      "pickup": "",
+      "checked_at": "2026-12-30",
+      "source": "Penny wishlist page Dec 30"
+    },
+    {
+      "item_id": "asus-rog-azoth-white",
+      "store": "Amazon",
+      "price": 189.99,
+      "in_stock": "",
+      "url": "https://www.amazon.com/dp/B0CLF3WYGC",
+      "shipping": "Free delivery",
+      "pickup": "",
+      "checked_at": "2026-12-30",
+      "source": "Penny wishlist page Dec 30"
+    },
+    {
+      "item_id": "asus-rog-azoth-white",
+      "store": "Walmart",
+      "price": 189.99,
+      "in_stock": "",
+      "url": "https://www.walmart.com/ip/20805916768",
+      "shipping": "Free shipping",
+      "pickup": "",
+      "checked_at": "2026-12-30",
+      "source": "Penny wishlist page Dec 30"
+    },
+    {
+      "item_id": "asus-rog-azoth-white",
+      "store": "Best Buy",
+      "price": 239.99,
+      "in_stock": "",
+      "url": "https://www.bestbuy.com/product/asus-rog-azoth-75-wireless-mechanical-gaming-keyboard-with-hot-swappable-rog-nx-snow-switches-and-oled-display-white/JJGGLRLPC2/sku/11422754",
+      "shipping": "",
+      "pickup": "",
+      "checked_at": "2026-12-30",
+      "source": "Penny wishlist page Dec 30"
+    },
+    {
+      "item_id": "asus-rog-azoth-white",
+      "store": "Micro Center",
+      "price": 249.99,
+      "in_stock": "",
+      "url": "https://www.microcenter.com/product/671002/ROG_Azoth_Moonlight_White_Wireless_75_RGB_Backlit_Custom_Mechanical_Gaming_Keyboard_-_ROG_NX_Snow_Switches",
+      "shipping": "",
+      "pickup": "",
+      "checked_at": "2026-12-30",
+      "source": "Penny wishlist page Dec 30"
+    },
+    {
+      "item_id": "asus-rog-azoth-white",
+      "store": "ASUS",
+      "price": 249.99,
+      "in_stock": "",
+      "url": "https://shop.asus.com/us/90mp031a-bkaa11-rog-azoth.html",
+      "shipping": "Free ground shipping",
+      "pickup": "",
+      "checked_at": "2026-12-30",
+      "source": "Penny wishlist page Dec 30"
+    },
+    {
+      "item_id": "aula-nova75-gray-white",
+      "store": "Amazon",
+      "price": "",
+      "in_stock": "",
+      "url": "https://www.amazon.com/dp/B0GQZKZPRB",
+      "shipping": "",
+      "pickup": "",
+      "checked_at": "2026-12-30",
+      "source": "Penny wishlist page Dec 30"
+    },
+    {
+      "item_id": "steelseries-aerox3-ghost",
+      "store": "Amazon",
+      "price": 78.94,
+      "in_stock": "",
+      "url": "https://www.amazon.com/dp/B0GSF4TT51",
+      "shipping": "Free delivery",
+      "pickup": "",
+      "checked_at": "2026-12-30",
+      "source": "Penny wishlist page Dec 30"
+    },
+    {
+      "item_id": "steelseries-aerox3-ghost",
+      "store": "Walmart",
+      "price": 78.94,
+      "in_stock": "",
+      "url": "https://www.walmart.com/ip/STLS-AEROX-3-WL-GEN-2-GHOST/18052417379",
+      "shipping": "Free shipping",
+      "pickup": "",
+      "checked_at": "2026-12-30",
+      "source": "Penny wishlist page Dec 30"
+    },
+    {
+      "item_id": "steelseries-aerox3-ghost",
+      "store": "Best Buy",
+      "price": 78.99,
+      "in_stock": "",
+      "url": "https://www.bestbuy.com/product/steelseries-aerox-3-wireless-gen-2-rgb-26k-optical-gaming-mouse-with-aquabarrier-protection-dual-2-4ghz-bluetooth-for-pc-mac-wireless-ghost/J3GWPZ32J2/sku/6669294",
+      "shipping": "Free shipping",
+      "pickup": "",
+      "checked_at": "2026-12-30",
+      "source": "Penny wishlist page Dec 30"
+    },
+    {
+      "item_id": "steelseries-aerox3-ghost",
+      "store": "SteelSeries",
+      "price": 79.99,
+      "in_stock": "",
+      "url": "https://steelseries.com/gaming-mice/aerox-3-wireless-gen-2?color=ghost",
+      "shipping": "",
+      "pickup": "",
+      "checked_at": "2026-12-30",
+      "source": "Penny wishlist page Dec 30"
+    },
+    {
+      "item_id": "steelseries-aerox3-ghost",
+      "store": "Micro Center",
+      "price": 109.99,
+      "in_stock": "",
+      "url": "https://www.microcenter.com/product/708841/Aerox_3_Wireless_Gen_2_Wireless_Gaming_Mouse_-_Ghost",
+      "shipping": "",
+      "pickup": "",
+      "checked_at": "2026-12-30",
+      "source": "Penny wishlist page Dec 30"
+    }
+  ],
+  "deals": [],
+  "coupons": []
+}
