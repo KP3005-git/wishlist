@@ -5,7 +5,7 @@ import { home } from './views/card.js';
 import { coupons } from './views/coupons.js';
 import { deals } from './views/deals.js';
 import { detail } from './views/detail.js';
-import { date, escape, icon } from './views/shared.js';
+import { date, escape } from './views/shared.js';
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js');
 
@@ -15,7 +15,7 @@ nav.setAttribute('aria-label', ui.navigation);
 nav.innerHTML = ui.tabs.map(key => {
   const tab = ui[key];
   const href = key === 'home' ? '#/' : '#/' + key;
-  return `<a href="${href}">${icon(tab.icon)}${escape(tab.label)}</a>`;
+  return `<a href="${href}">${escape(tab.label)}</a>`;
 }).join('');
 const tabs = nav.querySelectorAll('a');
 
@@ -48,8 +48,8 @@ function render() {
   else main.innerHTML = home(items, hide, expanded);
 
   document.title = item ? [item.name, ui.name].join(` ${ui.separator} `) : ui.name;
-  document.querySelector('footer').innerHTML = `${icon('clock')} ${ui.updated} ${date(newest)}
-    ${saved ? `<span data-separator="${escape(ui.separator)}">${ui.saved}</span>` : ''}`;
+  document.querySelector('.updated').innerHTML = `${ui.updated} ${date(newest)}
+    ${saved ? `<span>${ui.saved}</span>` : ''}`;
 }
 
 async function copy(button) {

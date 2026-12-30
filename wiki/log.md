@@ -19,3 +19,8 @@ Append-only. Newest entries go at the bottom. Format: `## [YYYY-MM-DD] <operatio
 ## [2026-12-30] ingest | Going live on GitHub Pages
 
 - Kaelen approved making the repo public, publishing with GitHub Pages, and sharing Wishlist Data as anyone with the link, viewer. Added the Pages deploy workflow on push to main and manual dispatch.
+
+## [2026-12-30] ingest | Monochrome redesign for issue #3
+
+- Recorded the frosted glass exception and [photo-first design](design.md), including automatic night mode and offline Courier Prime.
+- Updated the [phone checks](../scripts/phone-check.py) and [390px screenshots](../docs/screenshots/) for day and night.
