@@ -4,6 +4,8 @@ Rules for every coding agent working in this repo (Codex, Cursor, gstack, and ot
 
 ## Repo rules
 
+- Wishlist is an explicit exception to Kaelen's frosted glass rule. Kaelen requested a photo-first monochrome design on Dec 30, 2026.
+
 - PRs with UI changes must include 390px phone-width before/after screenshots.
 - Agents NEVER merge PRs. Kaelen approves and merges by default. This overrides `$gstack-ship`, `/gstack-ship`, or any other skill's merge or auto-land step: open the PR, then stop and leave the merge to Kaelen.
 - Bug fixes ship with a regression test that fails on `main` and passes on the branch, and the `bug` label goes on the issue and the PR.

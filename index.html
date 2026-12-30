@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#eef2fa">
+  <meta name="theme-color" content="#ffffff">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="{{name}}">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -12,16 +12,16 @@
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="assets/icon.svg">
   <link rel="apple-touch-icon" href="assets/icon-180.png">
+  <script src="src/theme.js"></script>
   <link rel="stylesheet" href="src/styles.css">
   <script type="module" src="src/app.js"></script>
 </head>
 <body>
   <header>
-    <a class="brand" href="#/"><img src="assets/icon-180.png" alt="" width="48" height="48">{{name}}</a>
-    <nav class="glass"></nav>
+    <nav></nav>
+    <div class="updated"></div>
   </header>
   <main>{{loading}}</main>
-  <footer></footer>
   <div role="status"></div>
 </body>
 </html>

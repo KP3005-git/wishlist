@@ -2,7 +2,7 @@ import { ui } from '../ui-config.js';
 import { stock } from '../model.js';
 import { coupons } from './coupons.js';
 import { deals } from './deals.js';
-import { date, escape, icon, money, picture, toggle, visit } from './shared.js';
+import { date, escape, money, picture, toggle, visit } from './shared.js';
 
 function history(rows) {
   const prices = rows.map(row => row.price).filter(n => n != null);
@@ -17,7 +17,7 @@ function history(rows) {
 }
 
 function offer(row, best) {
-  return `<section class="glass offer">
+  return `<section class="offer">
     <div class="line"><h3>${escape(row.store)}</h3>${best ? `<span class="badge">${ui.lowest}</span>` : ''}</div>
     <div class="line"><strong class="price">${row.price == null ? ui.unverified : money(row.price)}</strong>
       <span>${escape(stock(row.in_stock))}</span></div>
@@ -41,8 +41,8 @@ const sections = {
 };
 
 export function detail(item) {
-  return `<a class="back" href="#/">${icon('back')} ${ui.name}</a>
-    <article class="glass hero">${picture(item)}
+  return `<a class="back" href="#/">← ${ui.name}</a>
+    <article class="hero">${picture(item)}
       <div class="line"><h1>${escape(item.name)}</h1>${toggle(item)}</div>
       <p>${escape(item.notes)}</p>
     </article>

@@ -12,7 +12,8 @@ const shell = new Set([
   'index.html', 'manifest.json', 'src/styles.css', 'src/model.js', 'src/app.js',
   'src/sheet.js', 'src/ui-config.js', 'src/views/shared.js', 'src/views/card.js',
   'src/views/detail.js', 'src/views/deals.js', 'src/views/coupons.js', 'src/views/promotions.js',
-  'data/wishlist.json', 'assets/icon.svg',
+  'data/wishlist.json', 'assets/icon.svg', 'src/theme.js',
+  'assets/fonts/CourierPrime-Regular.woff2', 'assets/fonts/CourierPrime-Bold.woff2', 'assets/fonts/OFL.txt',
   'assets/icon-180.png', 'assets/icon-192.png', 'assets/icon-512.png', 'assets/icon-maskable-512.png',
 ]);
 

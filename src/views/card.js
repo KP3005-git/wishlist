@@ -1,6 +1,6 @@
 import { ui } from '../ui-config.js';
 import { cards } from '../model.js';
-import { count, escape, icon, itemURL, money, picture, toggle } from './shared.js';
+import { count, escape, itemURL, money, picture, toggle } from './shared.js';
 
 function summary(row, grouped = false) {
   const { best, deals, coupons } = row;
@@ -16,22 +16,21 @@ function summary(row, grouped = false) {
 function single(item) {
   return `<div class="row ${item.bought ? 'bought' : ''}">
     <a href="${itemURL(item)}">${picture(item)}
-      <span class="info"><strong>${escape(item.name)}</strong>${summary(item)}</span>
+      <span class="info"><strong>${escape(item.name)}</strong>${summary(item)}<span class="arrow" aria-hidden="true">→</span></span>
     </a>${toggle(item)}</div>`;
 }
 
 function card(row, open) {
-  if (!row.group) return `<article class="glass">${single(row.options[0])}</article>`;
+  if (!row.group) return `<article>${single(row.options[0])}</article>`;
   const name = row.group.replace(/[-_]/g, ' ').replace(/^./, c => c.toUpperCase());
   const cover = row.options.find(item => item.best === row.best) ?? row.options[0];
-  return `<article class="glass group">
+  return `<article class="group">
     <button class="expand" data-group="${escape(row.group)}" aria-expanded="${open}">
       ${picture(cover)}
       <span class="info">
-        <span class="options">${icon('layers')}${count(row.options.length, ui.option)}</span>
         <strong>${escape(name)}</strong>${summary(row, true)}
       </span>
-      ${icon('down')}
+      <span class="action">${open ? ui.collapse : count(row.options.length, ui.option)}</span>
     </button>
     ${open ? `<div class="children">${row.options.map(single).join('')}</div>` : ''}
   </article>`;
