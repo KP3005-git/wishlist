@@ -19,6 +19,8 @@ export const ui = {
   unknown: 'Unknown',
   item: ['item', 'items'],
   collapse: 'Close',
+  groupChoice: ' or ',
+  groupMore: count => '+ ' + count + ' more',
   option: ['option', 'options'],
   coupon: ['coupon', 'coupons'],
   hideBought: 'Hide bought',

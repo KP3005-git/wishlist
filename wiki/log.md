@@ -28,3 +28,7 @@ Append-only. Newest entries go at the bottom. Format: `## [YYYY-MM-DD] <operatio
 ## [2026-12-30] ingest | Remove wishlist items on this device
 
 - Added [local removal and restore](data-sources.md) for items, groups and candidates with six-second Undo. Extended the phone checks for persistence and removed detail URLs.
+
+## [2026-12-30] ingest | Product names on group cards
+
+- Group cards now show the visible products' names instead of the generic group name. See [card view](../src/views/card.js) and [tests](../test/group-titles.test.js).

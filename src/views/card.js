@@ -22,8 +22,12 @@ function single(item) {
 
 function card(row, open) {
   if (!row.group) return `<article>${single(row.options[0])}</article>`;
-  const name = row.group.replace(/[-_]/g, ' ').replace(/^./, c => c.toUpperCase());
   const cover = row.options.find(item => item.best === row.best) ?? row.options[0];
+  const short = item => item.name.split(' ' + ui.separator + ' ')[0].trim();
+  const options = row.options;
+  const name = options.length === 1 ? options[0].name
+    : options.length === 2 ? options.map(short).join(ui.groupChoice)
+    : short(cover) + ' ' + ui.groupMore(options.length - 1);
   return `<article class="group">
     <div class="group-head">
       <button class="expand" data-group="${escape(row.group)}" aria-expanded="${open}">
